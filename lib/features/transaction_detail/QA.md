@@ -1,8 +1,8 @@
 ---
 feature: transaction_detail
 verification: mobile-mcp
-last_verified_commit: f492e1566dfd2fae08cfc3a15b79e1cc469e1e1e
-last_verified_at: 2026-08-22
+last_verified_commit: f032ab3ece02beca8fa9647070dbf9c293b0c628
+last_verified_at: 2026-10-12
 ---
 
 # transaction_detail QA
@@ -77,6 +77,18 @@ last_verified_at: 2026-08-22
 <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/bannzai/kashakeibo/20260822/d3b44b1c-65eb-4ae4-9c72-92790dbad165.png" width="320">
 <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/bannzai/kashakeibo/20260822/a623a523-ebc8-4ef5-a87a-d3880b1e25b5.png" width="320">
 
+**確認日: 2026-10-12** (issue #132: iPhone Duo 対応で元画像のプレビューの高さと拡大表示の safe area を変えた後の再確認)
+
+ローカル Simulator (iPhone Duo / iOS 27.1 と iPhone 17 Pro / iOS 27.0、日本語ロケール) の debug ビルド (Xcode 27.1・Flutter 3.44.9)。デバッグメニュー「サンプル明細スクショで取込フローを試す」で取り込んだ明細 (鳥貴族 三軒茶屋店 / ¥4,230) で確認した。
+
+1 枚目: iPhone Duo の明細詳細 (左から閉じた姿勢・開いた姿勢・閉じ直した姿勢)。外側ディスプレイのプレビューは従来どおり高さ 170、内側ディスプレイでは高さ 250 に広がり、下の出所・除外のカードもスクロールせずに見える。2 枚目: iPhone Duo の拡大表示 (同じ 3 姿勢)。外側ディスプレイで画像が右端の時計・Wi-Fi の列の下に入らなくなった。3 枚目: iPhone 17 Pro の修正前後 (左 2 枚が明細詳細の修正前・修正後、右 2 枚が拡大表示の修正前・修正後)。時計を除いた画素の比較で差は 0 だった。
+
+ピンチ操作は従来どおり未実行 (mobilecli にマルチタッチのジェスチャコマンドが無い)。
+
+<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/12/e7b4e34f-e870-4446-a1b7-f5ca7b62b285-a-detail-image.png" width="640" alt="iPhone Duo の 3 姿勢での明細詳細 (修正後)">
+<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/12/3e464acd-c001-49a8-af17-f3e9a60ca34d-a-zoom.png" width="640" alt="iPhone Duo の 3 姿勢での元画像の拡大表示 (修正後)">
+<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/12/3ba1db3d-4a31-4f28-aecc-ff73a193215a-p-compare.png" width="640" alt="iPhone 17 Pro での明細詳細と拡大表示の修正前後">
+
 </details>
 
 ### **画像なしのプレースホルダー**: 手動入力の明細では元画像カードの位置に「手動入力のため元画像なし」のプレースホルダーが表示される
@@ -128,6 +140,15 @@ last_verified_at: 2026-08-22
 <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/bannzai/kashakeibo/20260822/89fee755-23a8-4f98-9149-419a8dfd5661.png" width="320">
 <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/bannzai/kashakeibo/20260822/74d69113-5fea-4872-af39-d6707bf10cdd.png" width="320">
 <img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/bannzai/kashakeibo/20260822/1cb62767-e0ff-4d87-ad54-f235ddfe5afc.png" width="320">
+
+**確認日: 2026-10-11** (issue #129: Flutter 3.44.9 への更新で情報カードを `Container` から `Material` に置き換えた後の再確認)
+
+simtunnel の Simulator (iPhone 17 / iOS 26.5、英語ロケール) の debug ビルド (Flutter 3.44.9)。手動入力の明細 (QA Store / Food ¥1,200) で確認した。
+
+1 枚目: スイッチ OFF の詳細画面。情報カード (Source の「Manual」チップと「Exclude from totals」のスイッチ) が従来と同じ背景色・角丸・枠線で描画され、`SwitchListTile` の背景がカードからはみ出していない。2 枚目: スイッチを ON にした直後。日付・カテゴリの行が「Sun, Oct 11, 2026 · Food · Excluded」になり、即時保存されている。月次一覧の集計への反映は今回は確認していない (集計のロジックは変更していない)。
+
+<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/11/ff75b84b-0c3f-4cd2-960f-e561df011b58-qa-detail-01.png" width="320" alt="計算対象外スイッチが OFF の明細詳細">
+<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/2026/10/11/8250a500-d4d5-44a4-9a01-9e5d942c6236-qa-detail-02.png" width="320" alt="計算対象外スイッチが ON の明細詳細">
 
 </details>
 
