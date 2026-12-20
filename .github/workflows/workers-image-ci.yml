@@ -29,7 +29,7 @@ jobs:
       with:
         # 後続の step は認証付きの git 操作をしないため、install script から読める場所に token を残さない
         persist-credentials: false
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         # wrangler 4.127 の engines (node >= 22.0.0) を満たす最小のメジャーで、ローカルの検証 (v22.14.0) とも揃う
         node-version: '22'
